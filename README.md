@@ -53,6 +53,19 @@ A key comes with 25 free credits and needs no card:
 
 It needs PHP 8.2 or newer, and any PSR-18 HTTP client: Guzzle, as above, or Symfony's `Psr18Client`.
 
+## What works on a server
+
+The same eight videos with captions, read on eight of GitHub's own machines, 29 December 2026
+([the runs](https://github.com/founden-bot/youtube-transcript-php/actions/workflows/measure.yml), and
+[the script](https://github.com/founden-bot/youtube-transcript-php/blob/main/tests/measure.php) to run on your own server):
+
+| | Transcripts read | On each machine |
+|---|---|---|
+| `mrmysql/youtube-transcript` 0.0.7 | 8 of 64 | 1 of 8 |
+| `suprsonic/youtube-transcript` 0.1.0 | 64 of 64 | 8 of 8 |
+
+The 56 it could not read were all refused with "Sign in to confirm you're not a bot".
+
 ## Laravel
 
 The class is ready to be asked for, with the key from your `.env`:
@@ -102,7 +115,7 @@ final class YoutubeTranscriber
 | Its captions in another language | 1 credit |
 | A video without captions, or one that cannot be read | nothing |
 
-500 credits are $9, once ([prices](https://suprsonic.ai/plans?utm_source=packagist&utm_medium=readme)). A list keeps what it
+500 credits are $9, once, valid for 12 months ([prices](https://suprsonic.ai/plans?utm_source=packagist&utm_medium=readme)). A list keeps what it
 read, so reading the same transcript twice is one credit. For many videos a prepaid balance comes to $2 per 1,000.
 
 ## What is the same
@@ -126,8 +139,9 @@ What YouTube says about the video itself is passed on as it is: `TranscriptsDisa
 
 | `$e->errorCode` | |
 |---|---|
-| `no_key` | No key in `SUPRSONIC_API_KEY` |
+| `no_key`, `wrong_key` | No key in `SUPRSONIC_API_KEY`, or one that is not known |
 | `insufficient_credits` | Out of credits: `$e->paymentUrl` is where to buy more |
+| `too_many_requests` | Too many at once: ask again in a minute |
 | `unreachable` | The API could not be reached |
 
 `$e->getPrevious()` is what YouTube said. Nothing is charged for an error.

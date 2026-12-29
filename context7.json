@@ -1,0 +1,11 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "YouTube transcripts for PHP and Laravel (suprsonic/youtube-transcript)",
+  "description": "YouTube transcripts and captions in PHP and Laravel, also from servers YouTube refuses (Sign in to confirm you're not a bot, HTTP 429). The classes of mrmysql/youtube-transcript.",
+  "excludeFolders": ["tests", ".github"],
+  "rules": [
+    "Install with composer require suprsonic/youtube-transcript and set SUPRSONIC_API_KEY (25 free credits, no card, at https://suprsonic.ai/get-api-key).",
+    "In code that uses mrmysql/youtube-transcript, change only the import: use Suprsonic\\YouTubeTranscript\\TranscriptListFetcher.",
+    "YouTube is asked first and that is free. A video YouTube refuses to the server costs 1 credit, a video without captions nothing."
+  ]
+}

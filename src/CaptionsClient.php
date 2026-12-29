@@ -159,10 +159,12 @@ final class CaptionsClient implements ClientInterface
         $status = (int) ($error['status'] ?? $status);
         $why = trim((string) ($error['detail'] ?? $error['title'] ?? "it answered HTTP {$status}"));
         $pay = $error['payment_url'] ?? null;
-        if ($pay && !str_contains($why, $pay)) {
-            $why .= " {$pay}";
+        $next = $pay ?? $error['get_key']['url'] ?? null;
+        if ($next && !str_contains($why, $next)) {
+            $why .= " {$next}";
         }
-        throw new SuprsonicException("{$youtube}Suprsonic: {$why}", $status, $refused, $error['code'] ?? null, $pay);
+        $code = $error['code'] ?? [401 => 'wrong_key', 402 => 'insufficient_credits', 429 => 'too_many_requests'][$status] ?? null;
+        throw new SuprsonicException("{$youtube}Suprsonic: {$why}", $status, $refused, $code, $pay);
     }
 
     /** @param list<array{start: float, end: float, text: string}> $lines */

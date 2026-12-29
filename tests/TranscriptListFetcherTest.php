@@ -186,7 +186,7 @@ final class TranscriptListFetcherTest extends TestCase
     public function testOutOfCreditsSaysWhereToBuyThem(): void
     {
         $this->world->refuses = 'bot';
-        $this->world->errors = [['http' => 402, 'status' => 402, 'code' => 'insufficient_credits', 'detail' => 'This needs 1 credit.', 'payment_url' => 'https://suprsonic.ai/plans?pack=9']];
+        $this->world->errors = [['http' => 402, 'status' => 402, 'detail' => 'This needs 1 credit.', 'payment_url' => 'https://suprsonic.ai/plans?pack=9']];
         try {
             $this->fetcher()->fetch(self::VIDEO);
             self::fail('there are no credits');
@@ -211,9 +211,9 @@ final class TranscriptListFetcherTest extends TestCase
     {
         $this->world->refuses = 'bot';
         $list = $this->fetcher()->fetch(self::VIDEO);
-        $this->world->errors = [['status' => 401, 'detail' => 'This API key was revoked.']];
+        $this->world->errors = [['http' => 401, 'title' => 'API key not found or revoked', 'status' => 401, 'detail' => null, 'get_key' => ['url' => 'https://suprsonic.ai/get-api-key']]];
         $this->expectException(YouTubeRequestFailedException::class);
-        $this->expectExceptionMessage('This API key was revoked.');
+        $this->expectExceptionMessage('API key not found or revoked https://suprsonic.ai/get-api-key');
         $list->findTranscript(['de'])->fetch();
     }
 

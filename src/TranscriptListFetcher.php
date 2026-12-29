@@ -27,7 +27,7 @@ use Psr\Log\LoggerInterface;
  */
 class TranscriptListFetcher extends FreeFetcher
 {
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.1.1';
 
     /** @param string|null $api_key your Suprsonic key. SUPRSONIC_API_KEY is read where none is given. */
     public function __construct(

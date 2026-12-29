@@ -33,7 +33,7 @@ foreach ($list->findTranscript(['en'])->fetch() as $line) {
 ```
 
 YouTube is still asked first, by `mrmysql/youtube-transcript` itself, and what it gives is free. Only what it refuses is read through
-[Suprsonic's API](https://suprsonic.ai/apis/video-info?utm_source=packagist&utm_medium=readme), and it comes back in the same
+[Suprsonic's API](https://suprsonic.ai/apis/video-info?utm_source=youtube-transcript-php&utm_medium=readme), and it comes back in the same
 `TranscriptList` and `Transcript`. There is no proxy, cookie or browser to look after.
 
 ## Install
@@ -49,7 +49,7 @@ SUPRSONIC_API_KEY=omk_...
 ```
 
 A key comes with 25 free credits and needs no card:
-[get a key](https://suprsonic.ai/get-api-key?utm_source=packagist&utm_medium=readme).
+[get a key](https://suprsonic.ai/get-api-key?utm_source=youtube-transcript-php&utm_medium=readme).
 
 It needs PHP 8.2 or newer, and any PSR-18 HTTP client: Guzzle, as above, or Symfony's `Psr18Client`.
 
@@ -115,7 +115,7 @@ final class YoutubeTranscriber
 | Its captions in another language | 1 credit |
 | A video without captions, or one that cannot be read | nothing |
 
-500 credits are $9, once, valid for 12 months ([prices](https://suprsonic.ai/plans?utm_source=packagist&utm_medium=readme)). A list keeps what it
+500 credits are $9, once, valid for 12 months ([prices](https://suprsonic.ai/plans?utm_source=youtube-transcript-php&utm_medium=readme)). A list keeps what it
 read, so reading the same transcript twice is one credit. For many videos a prepaid balance comes to $2 per 1,000.
 
 ## What is the same
@@ -153,7 +153,7 @@ What YouTube says about the video itself is passed on as it is: `TranscriptsDisa
 - Transcripts for [Python](https://github.com/founden-bot/youtube-transcript-api-suprsonic) and
   [Node](https://github.com/founden-bot/youtube-transcript-suprsonic) work the same way.
 - Not affiliated with mrmysql/youtube-transcript or YouTube. Made by
-  [Suprsonic](https://suprsonic.ai/?utm_source=packagist&utm_medium=readme); questions to support@suprsonic.ai or the
+  [Suprsonic](https://suprsonic.ai/?utm_source=youtube-transcript-php&utm_medium=readme); questions to support@suprsonic.ai or the
   [issues](https://github.com/founden-bot/youtube-transcript-php/issues).
 
 MIT license.

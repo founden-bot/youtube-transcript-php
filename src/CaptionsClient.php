@@ -21,7 +21,7 @@ use Suprsonic\YouTubeTranscript\Exception\SuprsonicException;
 final class CaptionsClient implements ClientInterface
 {
     private const API = 'https://suprsonic.ai/v1/video/info';
-    private const KEY_PAGE = 'https://suprsonic.ai/get-api-key?utm_source=packagist&utm_medium=package';
+    private const KEY_PAGE = 'https://suprsonic.ai/get-api-key?utm_source=youtube-transcript-php&utm_medium=package';
     /** A caption file's address at YouTube, with a mark on those YouTube is not asked for. */
     private const FILE = 'https://www.youtube.com/api/timedtext?v=%s&lang=%s&through=suprsonic';
     private const ORIGINAL = 'original';

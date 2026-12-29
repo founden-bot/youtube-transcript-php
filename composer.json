@@ -4,7 +4,7 @@
     "keywords": ["youtube", "youtube transcript", "youtube captions", "youtube subtitles", "youtube transcript api", "laravel youtube transcript", "transcript", "captions", "subtitles", "symfony ai", "rag", "sign in to confirm you're not a bot"],
     "type": "library",
     "license": "MIT",
-    "homepage": "https://suprsonic.ai/apis/video-info?utm_source=packagist&utm_medium=listing",
+    "homepage": "https://suprsonic.ai/apis/video-info?utm_source=youtube-transcript-php&utm_medium=listing",
     "support": {
         "email": "support@suprsonic.ai",
         "issues": "https://github.com/founden-bot/youtube-transcript-php/issues",

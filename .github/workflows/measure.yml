@@ -1,0 +1,30 @@
+# What mrmysql/youtube-transcript brings home from eight cloud machines, each with an address of its own, alone and with
+# this package around it.
+name: PHP transcripts, measured
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      # One machine after the other: together they would ask Suprsonic for more videos at one moment than any customer does.
+      max-parallel: 1
+      matrix:
+        machine: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          coverage: none
+      - run: composer update --no-interaction --no-progress
+      - run: php tests/measure.php
+        env:
+          SUPRSONIC_API_KEY: ${{ secrets.SUPRSONIC_API_KEY }}

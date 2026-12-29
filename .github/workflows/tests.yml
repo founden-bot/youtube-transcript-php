@@ -1,0 +1,32 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.2", "8.3", "8.4", "8.5"]
+        library: ["0.0.7"]
+        include:
+          # Symfony AI's YouTube tool still takes the first of these.
+          - {php: "8.4", library: "0.0.5"}
+          - {php: "8.4", library: "0.0.6"}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - run: composer update --no-interaction --no-progress --with "mrmysql/youtube-transcript:${{ matrix.library }}"
+      - run: composer test
+      - if: matrix.library == '0.0.7'
+        run: composer check
